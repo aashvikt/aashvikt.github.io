@@ -70,6 +70,7 @@ $(
         --extension alerts,autolink,description-lists,footnotes,greentext,math-code,math-dollars,multiline-block-quotes,spoiler,strikethrough,subscript,superscript,table,tasklist,underline,wikilinks-title-before-pipe \
         ${md} \
     | sed -z -E '
+        s@(<h[1-6][^>]*>)([^<]*)(<a[^<]*</a>)@\1\3\2@g
         s@(<p>)?((<img[^>]*>[[:space:]]*){2,})(</p>)?@<div gallery>\2</div>@g
         s@(<p>)?<img([^>]*)>(</p>)?@<figure><img width=300\2></figure>@g
         s@<img([^>]*)title="([^"]+)"([^>]*)>@<img\1title="\2"\3><figcaption>\2</figcaption>@g
